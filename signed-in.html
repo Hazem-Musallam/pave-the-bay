@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Pave the Bay</title>
+<style>
+  :root { --navy: rgba(4, 16, 36, .92); --gold: #f9c80e; --ice: #b9d3ea; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #fff; background: #061428 url("bay.jpg") center right / cover no-repeat;
+    display: flex; align-items: center; padding: 6vw;
+  }
+  main {
+    background: var(--navy); padding: 44px 48px 40px; max-width: 520px; width: 100%;
+    border-left: 8px solid var(--gold); box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+  }
+  .logo { font-weight: 800; line-height: .95; letter-spacing: .5px; }
+  .logo b { display: block; font-size: 72px; }
+  .logo i { display: block; font-style: normal; font-size: 52px; color: var(--gold); }
+  h1 { margin-top: 36px; font-size: 30px; }
+  p { margin-top: 12px; font-size: 19px; line-height: 1.45; color: var(--ice); }
+  .tag {
+    display: inline-block; margin-top: 30px; padding: 14px 22px; background: var(--gold);
+    color: #000; font-weight: 800; font-size: 18px; letter-spacing: .5px; border-radius: 10px;
+  }
+  .bad .tag { background: #7ea9c9; }
+  @media (max-width: 560px) {
+    body { padding: 16px; background-position: 70% center; }
+    main { padding: 30px 26px; }
+    .logo b { font-size: 54px; } .logo i { font-size: 40px; }
+    h1 { font-size: 25px; } p { font-size: 17px; } .tag { font-size: 15px; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<main id="box">
+  <div class="logo"><b>PAVE</b><i>THE BAY</i></div>
+  <h1 id="title">You're signed in</h1>
+  <p id="text">Go back to Pave the Bay. The game finishes signing you in by itself.</p>
+  <span class="tag" id="tag">YOU CAN CLOSE THIS TAB</span>
+</main>
+<script>
+  // The game never puts a sign-in code in this page's address; only a plain result word.
+  var r = new URLSearchParams(location.search).get("r");
+  var say = {
+    cancelled: ["Sign-in cancelled", "Nothing was changed. Go back to the game to try again or play as a guest."],
+    retry: ["Please try again", "Something went wrong on the way back. Go back to the game and press the sign-in button again."]
+  }[r];
+  if (say) {
+    document.getElementById("box").className = "bad";
+    document.getElementById("title").textContent = say[0];
+    document.getElementById("text").textContent = say[1];
+  }
+</script>
+</body>
+</html>
